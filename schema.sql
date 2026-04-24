@@ -31,10 +31,10 @@ CREATE DATABASE cooking_db;
 -- Step 2: Drop tables in reverse dependency order
 -- (most dependent first, so foreign key constraints aren't violated)
 -- ============================================================
-DROP TABLE recipe_ingredients;
-DROP TABLE recipes;
-DROP TABLE ingredients;
-DROP TABLE chefs;
+DROP TABLE IF EXISTS recipe_ingredients;
+DROP TABLE IF EXISTS recipes;
+DROP TABLE IF EXISTS ingredients;
+DROP TABLE IF EXISTS chefs;
 
 
 -- ============================================================
@@ -125,7 +125,7 @@ INSERT INTO recipe_ingredients (recipe_id, ingredient_id, quantity) VALUES
 -- Question 1:
 -- What recipes has the chef named 'Marcus Samuelsson' authored?
 -- Show the recipe title and cook time in minutes.
-SELECT title, cook_time FROM recipes JOIN chefs ON recipes.chef_id = chefs.chef_id WHERE recipes.chef_id = 4;
+SELECT title, cook_time FROM recipes JOIN chefs ON recipes.chef_id = chefs.chef_id WHERE chefs.name = 'Marcus Samuelsson';
 
 -- Question 2:
 -- What ingredients does the recipe titled 'Jollof Rice' use?
@@ -150,5 +150,5 @@ ORDER BY COUNT(recipe_id) DESC;
 SELECT ingredients.name, COUNT(recipe_id) AS recipe_count
 FROM recipe_ingredients JOIN ingredients ON
 recipe_ingredients.ingredient_id = ingredients.ingredient_id
-GROUP BY ingredients.name
+GROUP BY ingredients.ingredient_id
 HAVING COUNT(recipe_id) > 3;
