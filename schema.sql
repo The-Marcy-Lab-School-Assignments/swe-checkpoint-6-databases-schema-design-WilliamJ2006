@@ -73,7 +73,7 @@ CREATE TABLE recipe_ingredients (
     recipe_ingredient_id SERIAL PRIMARY KEY,
     recipe_id INTEGER REFERENCES recipes(recipe_id) ON DELETE CASCADE,
     ingredient_id INTEGER REFERENCES ingredients(ingredient_id) ON DELETE CASCADE,
-    quantity INTEGER NOT NULL,
+    quantity DECIMAL NOT NULL,
     UNIQUE(recipe_id, ingredient_id)
 );
 
@@ -104,18 +104,18 @@ INSERT INTO recipes (title, description, cook_time, chef_id) VALUES
 ('Jollof Rice', 'idk', '16', 2);
 
 INSERT INTO recipe_ingredients (recipe_id, ingredient_id, quantity) VALUES
-(1, 1, 8),
-(1, 6, 4),
-(1, 3, 3),
-(2, 4, 2),
+(1, 1, 8.25),
+(1, 6, 4.3),
+(1, 3, 3.75),
+(2, 4, 2.50),
 (2, 1, 2),
 (2, 6, 2),
 (3, 7, 4),
 (3, 3, 1),
 (3, 6, 2),
-(4, 4, 5),
-(4, 2, 3),
-(4, 6, 3);
+(4, 4, 5.25),
+(4, 2, 3.50),
+(4, 6, 3.75);
 
 
 -- ============================================================
