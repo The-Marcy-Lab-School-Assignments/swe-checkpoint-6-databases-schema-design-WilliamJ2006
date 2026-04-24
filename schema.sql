@@ -65,7 +65,7 @@ CREATE TABLE recipes (
     recipe_id SERIAL PRIMARY KEY,
     title TEXT NOT NULL,
     description TEXT NOT NULL,
-    cook_time TIME NOT NULL,
+    cook_time INTEGER NOT NULL,
     chef_id INTEGER REFERENCES chefs(chef_id) ON DELETE CASCADE
 );
 
@@ -98,10 +98,10 @@ INSERT INTO ingredients (name, unit) VALUES
 ('chicken broth', 'cups');
 
 INSERT INTO recipes (title, description, cook_time, chef_id) VALUES
-('Garlic Pasta', 'Pasta made with garlic', '00:05:30', 1),
-('Fried Rice', 'Rice made with fried', '00:07:30', 4),
-('Tomato Soup', 'Soup made with tomato', '00:02:30', 1),
-('Jollof Rice', 'idk', '00:15:30', 2);
+('Garlic Pasta', 'Pasta made with garlic', '5', 1),
+('Fried Rice', 'Rice made with fried', '7', 4),
+('Tomato Soup', 'Soup made with tomato', '3', 1),
+('Jollof Rice', 'idk', '16', 2);
 
 INSERT INTO recipe_ingredients (recipe_id, ingredient_id, quantity) VALUES
 (1, 1, 8),
